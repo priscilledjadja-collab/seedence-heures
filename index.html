@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0c1932" />
+  <title>Seedence · Heures d’enseignement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Seedence, accueil"><img src="seedence-logo.png" alt="Seedence — Analyse, stratégie, croissance"></a>
+      <div class="top-right"><span class="live-dot"></span><span>Suivi des heures</span><button class="month-nav" id="monthPicker" aria-label="Choisir le mois">◷ <span id="monthLabel"></span></button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">ESPACE ENSEIGNEMENT</p><h1>Les heures prennent<br><em>forme.</em></h1><p class="intro">Un suivi clair, semaine après semaine.</p></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span>∑</span><i>✳</i></div>
+      </section>
+      <section class="stats" aria-label="Résumé mensuel">
+        <article class="stat-card"><div class="stat-icon gold">◷</div><div><span class="stat-label">HEURES CE MOIS</span><strong id="totalHours">0 h</strong><small>Tous les élèves</small></div><div class="sparkline" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></article>
+        <article class="stat-card"><div class="stat-icon blue">✳</div><div><span class="stat-label">ÉLÈVES SUIVIS</span><strong id="studentCount">0</strong><small>Dans votre espace</small></div><div class="stat-mark">S.</div></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><div><span class="stat-label">OBJECTIF HEBDO</span><strong id="weeklyStatus">—</strong><small>Minimum de 4 h / semaine</small></div><div class="progress-ring" id="progressRing"><span id="weeklyPct">0%</span></div></article>
+      </section>
+      <section class="workspace">
+        <div class="section-head"><div><p class="eyebrow">VOTRE SUIVI</p><h2>Mes élèves <span class="count-pill" id="countPill">0</span></h2></div><button class="primary-btn" id="addStudent"><span>＋</span> Ajouter un élève</button></div>
+        <div id="alerts"></div>
+        <div id="students" class="student-list"></div>
+        <div id="empty" class="empty-state"><div class="empty-illustration"><span>∑</span><i>✦</i></div><h3>Tout commence ici</h3><p>Ajoutez votre premier élève pour commencer à suivre ses heures d’enseignement.</p><button class="outline-btn" id="emptyAdd">＋ Ajouter un élève</button></div>
+      </section>
+      <footer><span>SEEDENCE <i>·</i> ANALYSE · STRATÉGIE · CROISSANCE</span><span id="saveState">Enregistré sur cet appareil</span></footer>
+    </main>
+  </div>
+  <dialog id="studentDialog"><form method="dialog" id="studentForm"><button class="close-btn" aria-label="Fermer">×</button><p class="eyebrow">NOUVEL ÉLÈVE</p><h2>Qui rejoint le suivi ?</h2><label for="studentName">Nom de l’élève</label><input id="studentName" name="name" placeholder="Ex. Camille Martin" maxlength="60" required autocomplete="off"><p class="form-help">Vous pourrez ensuite ajouter ses heures par jour de la semaine.</p><div class="dialog-actions"><button class="outline-btn" value="cancel">Annuler</button><button class="primary-btn" value="save">Ajouter l’élève <span>→</span></button></div></form></dialog>
+  <dialog id="sessionDialog"><form method="dialog" id="sessionForm"><button class="close-btn" aria-label="Fermer">×</button><p class="eyebrow">NOUVELLE SÉANCE</p><h2 id="sessionTitle">Ajouter des heures</h2><label for="sessionDate">Date</label><input id="sessionDate" type="date" required><div class="time-row"><div><label for="startTime">Début</label><input id="startTime" type="time" value="16:00" required></div><div><label for="endTime">Fin</label><input id="endTime" type="time" value="18:00" required></div></div><p class="form-help" id="durationHint">Durée calculée automatiquement.</p><div class="dialog-actions"><button class="outline-btn" value="cancel">Annuler</button><button class="primary-btn" value="save">Enregistrer <span>→</span></button></div></form></dialog>
+  <input type="month" id="monthInput" class="visually-hidden" />
+  <script src="app.js"></script>
+</body>
+</html>
